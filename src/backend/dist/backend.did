@@ -1,0 +1,242 @@
+type UserId = principal;
+type UpdateEmployeeRequest = 
+ record {
+   department: opt text;
+   isActive: opt bool;
+   name: opt text;
+   role: opt Role;
+   shift: opt ShiftSchedule;
+ };
+type Timestamp = int;
+type SubmitLeaveRequest = 
+ record {
+   endDate: DateKey;
+   leaveType: LeaveType;
+   reason: text;
+   startDate: DateKey;
+ };
+type ShiftSchedule = 
+ record {
+   endHour: nat;
+   endMinute: nat;
+   startHour: nat;
+   startMinute: nat;
+ };
+type SessionState = 
+ variant {
+   checkedIn: Timestamp;
+   checkedOut;
+ };
+type Role = 
+ variant {
+   admin;
+   employee;
+   manager;
+ };
+type ReviewLeaveRequest = 
+ record {
+   approved: bool;
+   leaveRequestId: nat;
+   note: opt text;
+ };
+type OvertimeTrend = 
+ record {
+   date: DateKey;
+   department: opt text;
+   employeeCount: nat;
+   totalOvertimeMinutes: nat;
+ };
+type MonthlySummary = 
+ record {
+   absentDays: nat;
+   attendanceRate: float64;
+   employeeId: UserId;
+   halfDays: nat;
+   lateDays: nat;
+   leaveDays: nat;
+   month: MonthKey;
+   presentDays: nat;
+   totalMinutesWorked: nat;
+ };
+type MonthKey = text;
+type LeaveType = 
+ variant {
+   annual;
+   casual;
+   sick;
+   unpaid;
+ };
+type LeaveStatus = 
+ variant {
+   approved;
+   cancelled;
+   pending;
+   rejected;
+ };
+type LeaveRequestInfo = 
+ record {
+   employeeId: UserId;
+   endDate: DateKey;
+   id: nat;
+   leaveType: LeaveType;
+   reason: text;
+   reviewNote: opt text;
+   reviewedAt: opt Timestamp;
+   reviewedBy: opt UserId;
+   startDate: DateKey;
+   status: LeaveStatus;
+   submittedAt: Timestamp;
+ };
+type LeaveBalance = 
+ record {
+   annual: nat;
+   casual: nat;
+   employeeId: UserId;
+   sick: nat;
+ };
+type LateTrend = 
+ record {
+   date: DateKey;
+   department: opt text;
+   lateCount: nat;
+   lateEmployeeIds: vec UserId;
+ };
+type IndividualAttendanceRate = 
+ record {
+   attendanceRate: float64;
+   employeeId: UserId;
+   employeeName: text;
+   month: MonthKey;
+   presentDays: nat;
+   totalWorkDays: nat;
+ };
+type EmployeeInfo = 
+ record {
+   createdAt: Timestamp;
+   department: text;
+   id: UserId;
+   isActive: bool;
+   name: text;
+   role: Role;
+   shift: ShiftSchedule;
+ };
+type DepartmentStats = 
+ record {
+   avgAttendanceRate: float64;
+   department: text;
+   month: MonthKey;
+   totalAbsences: nat;
+   totalEmployees: nat;
+   totalLateArrivals: nat;
+   totalOvertimeMinutes: nat;
+ };
+type DateKey = text;
+type DailySessionInfo = 
+ record {
+   employeeId: UserId;
+   sessionState: SessionState;
+   todayMinutes: nat;
+ };
+type CreateEmployeeRequest = 
+ record {
+   department: text;
+   name: text;
+   role: Role;
+   shift: ShiftSchedule;
+ };
+type AttendanceStatus = 
+ variant {
+   absent;
+   halfDay;
+   late;
+   onLeave;
+   present;
+ };
+type AttendanceRecordInfo = 
+ record {
+   checkInTime: opt Timestamp;
+   checkOutTime: opt Timestamp;
+   date: DateKey;
+   employeeId: UserId;
+   note: opt text;
+   status: AttendanceStatus;
+   totalMinutes: nat;
+ };
+service : {
+  cancelLeaveRequest: (requestId: nat) -> (variant {
+                                             err: text;
+                                             ok;
+                                           });
+  checkIn: (note: opt text) -> (variant {
+                                  err: text;
+                                  ok;
+                                });
+  checkOut: (note: opt text) -> (variant {
+                                   err: text;
+                                   ok;
+                                 });
+  getAllLeaveRequests: (month: opt MonthKey) -> (vec LeaveRequestInfo) query;
+  getDepartmentStats: (department: text, month: MonthKey) ->
+   (DepartmentStats) query;
+  getEmployee: (id: UserId) -> (variant {
+                                  err: text;
+                                  ok: EmployeeInfo;
+                                }) query;
+  getEmployeeAttendance: (employeeId: UserId, startDate: DateKey, endDate:
+   DateKey) -> (variant {
+                  err: text;
+                  ok: vec AttendanceRecordInfo;
+                }) query;
+  getIndividualAttendanceRates: (month: MonthKey, department: opt text) ->
+   (vec IndividualAttendanceRate) query;
+  getLateTrend: (startDate: DateKey, endDate: DateKey, department:
+   opt text) -> (vec LateTrend) query;
+  getMyAttendance: (startDate: DateKey, endDate: DateKey) ->
+   (vec AttendanceRecordInfo) query;
+  getMyLeaveBalance: () -> (LeaveBalance) query;
+  getMyLeaveRequests: () -> (vec LeaveRequestInfo) query;
+  getMyMonthlySummary: (month: MonthKey) -> (MonthlySummary) query;
+  getMyProfile: () -> (variant {
+                         err: text;
+                         ok: EmployeeInfo;
+                       }) query;
+  getMySessionState: () -> (DailySessionInfo) query;
+  getOvertimeTrend: (startDate: DateKey, endDate: DateKey, department:
+   opt text) -> (vec OvertimeTrend) query;
+  getPendingLeaveRequests: (department: opt text) ->
+   (vec LeaveRequestInfo) query;
+  getTeamSessionStates: (department: opt text) ->
+   (vec DailySessionInfo) query;
+  listDepartments: () -> (vec text) query;
+  listEmployees: (activeOnly: bool) -> (vec EmployeeInfo) query;
+  markAttendance: (employeeId: UserId, date: DateKey, status:
+   AttendanceStatus, note: opt text) -> (variant {
+                                           err: text;
+                                           ok;
+                                         });
+  registerEmployee: (req: CreateEmployeeRequest) ->
+   (variant {
+      err: text;
+      ok: EmployeeInfo;
+    });
+  registerEmployeeFor: (employeeId: UserId, req: CreateEmployeeRequest) ->
+   (variant {
+      err: text;
+      ok: EmployeeInfo;
+    });
+  reviewLeaveRequest: (review: ReviewLeaveRequest) ->
+   (variant {
+      err: text;
+      ok: LeaveRequestInfo;
+    });
+  submitLeaveRequest: (req: SubmitLeaveRequest) ->
+   (variant {
+      err: text;
+      ok: LeaveRequestInfo;
+    });
+  updateEmployee: (id: UserId, req: UpdateEmployeeRequest) ->
+   (variant {
+      err: text;
+      ok: EmployeeInfo;
+    });
+}

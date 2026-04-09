@@ -1,0 +1,24 @@
+{
+  "overview": "A modern attendance management system for teams — track check-ins, manage leave, and monitor attendance trends through a clean role-based dashboard for employees, managers, and admins.",
+  "features": [
+    "One-click check-in/check-out with live session timer",
+    "Monthly calendar heatmap showing daily attendance status",
+    "Manager dashboard with real-time team headcount and attendance overview",
+    "Leave request submission and approval workflow",
+    "Employee directory with shift and department management",
+    "Department-level attendance reports and charts",
+    "Role-based access control (employee, manager, admin)",
+    "Holiday and shift schedule configuration"
+  ],
+  "category": "productivity",
+  "tags": [
+    "attendance",
+    "hr",
+    "workforce",
+    "management",
+    "productivity",
+    "dashboard",
+    "leave-management"
+  ],
+  "last_updated": "2026-04-09T10:00:44.499Z"
+}

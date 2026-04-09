@@ -1,0 +1,168 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "General Sans";
+    --font-body: "General Sans";
+    --font-mono: "Geist Mono";
+    --radius: 0.5rem;
+
+    --background: 0.98 0.005 195;
+    --foreground: 0.15 0.04 195;
+    --card: 1.0 0 0;
+    --card-foreground: 0.15 0.04 195;
+    --popover: 1.0 0 0;
+    --popover-foreground: 0.15 0.04 195;
+
+    /* Deep teal primary — trust, reliability */
+    --primary: 0.38 0.1 195;
+    --primary-foreground: 0.99 0 0;
+
+    --secondary: 0.9 0.02 195;
+    --secondary-foreground: 0.22 0.05 195;
+    --muted: 0.93 0.015 195;
+    --muted-foreground: 0.46 0.03 195;
+
+    /* Bright teal accent — CTAs, highlights */
+    --accent: 0.6 0.14 195;
+    --accent-foreground: 0.99 0 0;
+
+    --destructive: 0.55 0.2 25;
+    --destructive-foreground: 0.98 0 0;
+
+    --border: 0.9 0.02 195;
+    --input: 0.94 0.015 195;
+    --ring: 0.6 0.14 195;
+
+    --chart-1: 0.72 0.15 142;
+    --chart-2: 0.78 0.14 86;
+    --chart-3: 0.6 0.14 195;
+    --chart-4: 0.55 0.2 25;
+    --chart-5: 0.38 0.1 195;
+
+    /* Dark teal sidebar — distinct zone */
+    --sidebar: 0.22 0.05 195;
+    --sidebar-foreground: 0.92 0.02 195;
+    --sidebar-primary: 0.6 0.14 195;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.3 0.06 195;
+    --sidebar-accent-foreground: 0.92 0.02 195;
+    --sidebar-border: 0.28 0.04 195;
+    --sidebar-ring: 0.6 0.14 195;
+  }
+
+  .dark {
+    --background: 0.1 0.02 195;
+    --foreground: 0.94 0.02 195;
+    --card: 0.14 0.025 195;
+    --card-foreground: 0.94 0.02 195;
+    --popover: 0.16 0.025 195;
+    --popover-foreground: 0.94 0.02 195;
+
+    --primary: 0.6 0.14 195;
+    --primary-foreground: 0.1 0.02 195;
+
+    --secondary: 0.24 0.04 195;
+    --secondary-foreground: 0.82 0.02 195;
+    --muted: 0.22 0.03 195;
+    --muted-foreground: 0.54 0.03 195;
+
+    --accent: 0.72 0.16 195;
+    --accent-foreground: 0.1 0.02 195;
+
+    --destructive: 0.6 0.18 22;
+    --destructive-foreground: 0.1 0.02 195;
+
+    --border: 0.22 0.03 195;
+    --input: 0.2 0.025 195;
+    --ring: 0.72 0.16 195;
+
+    --chart-1: 0.72 0.15 142;
+    --chart-2: 0.78 0.14 86;
+    --chart-3: 0.72 0.16 195;
+    --chart-4: 0.6 0.18 22;
+    --chart-5: 0.6 0.14 195;
+
+    --sidebar: 0.12 0.025 195;
+    --sidebar-foreground: 0.92 0.02 195;
+    --sidebar-primary: 0.6 0.14 195;
+    --sidebar-primary-foreground: 0.1 0.02 195;
+    --sidebar-accent: 0.2 0.04 195;
+    --sidebar-accent-foreground: 0.82 0.02 195;
+    --sidebar-border: 0.2 0.03 195;
+    --sidebar-ring: 0.72 0.16 195;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Status badge utilities */
+  .status-present {
+    @apply bg-emerald-50 border border-emerald-200 text-emerald-900;
+  }
+
+  .status-absent {
+    @apply bg-red-50 border border-red-200 text-red-900;
+  }
+
+  .status-late {
+    @apply bg-amber-50 border border-amber-200 text-amber-900;
+  }
+
+  .status-on-leave {
+    @apply bg-blue-50 border border-blue-200 text-blue-900;
+  }
+
+  .status-half-day {
+    @apply bg-orange-50 border border-orange-200 text-orange-900;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center justify-center px-2 py-1 text-xs font-semibold rounded-full;
+  }
+
+  /* Calendar heatmap cell colors */
+  .cell-present {
+    @apply bg-emerald-500;
+  }
+  .cell-late {
+    @apply bg-amber-400;
+  }
+  .cell-absent {
+    @apply bg-red-400;
+  }
+  .cell-on-leave {
+    @apply bg-blue-400;
+  }
+  .cell-empty {
+    @apply bg-muted;
+  }
+}
